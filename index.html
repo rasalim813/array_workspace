@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ARRAY WORKSPACE — Your Independent Technology Partner. IT support, infrastructure, cloud, website development and technology solutions.">
+  <meta name="theme-color" content="#111315">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png">
+  <link rel="shortcut icon" href="assets/favicon.ico">
+  <title>ARRAY WORKSPACE | Your Independent Technology Partner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #111315; --panel: #191c1f; --panel2: #202428; --text: #f4f5f2;
+      --muted: #a6adb0; --line: rgba(255,255,255,.11); --accent: #FFDE21;
+      --accent-dark: #E6C51B; --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: "DM Sans", sans-serif; line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: auto; }
+    .eyebrow { color: var(--accent); font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; }
+    h1,h2,h3,h4 { font-family: "Space Grotesk", sans-serif; line-height: 1.12; margin: 0; letter-spacing: -.035em; }
+    h2 { font-size: clamp(2rem, 4vw, 3.2rem); max-width: 760px; }
+    p { color: var(--muted); margin: 0; }
+    .section { padding: 104px 0; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:32px; margin-bottom:42px; }
+    .section-head p { max-width: 430px; }
+    .accent { color: var(--accent); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 20px; border-radius:5px; font-weight:700; transition:.2s ease; border:1px solid transparent; }
+    .btn-primary { color:#151711; background:var(--accent); }
+    .btn-primary:hover { background:var(--accent-dark); transform:translateY(-2px); }
+    .btn-ghost { border-color:var(--line); color:var(--text); }
+    .btn-ghost:hover { border-color:var(--accent); color:var(--accent); }
+    header { position:sticky; top:0; z-index:20; background:rgba(17,19,21,.88); backdrop-filter:blur(16px); border-bottom:1px solid var(--line); }
+    .nav { min-height:104px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:12px; font-family:"Space Grotesk",sans-serif; font-weight:700; letter-spacing:.04em; }
+    .brand-mark { width:34px; height:34px; display:grid; place-items:center; color:#151711; background:var(--accent); font-size:1.05rem; font-weight:700; clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%); }
+    .brand small { display:block; color:var(--muted); font:600 .55rem "DM Sans",sans-serif; letter-spacing:.16em; margin-top:1px; }
+
+    .brand-image { display:flex; align-items:center; flex:0 1 auto; min-width:0; }
+    .brand-image img { display:block; width:clamp(260px, 27vw, 340px); height:auto; max-height:104px; object-fit:contain; }
+    .footer-brand-image img { width:280px; max-height:96px; }
+    @media(max-width:650px) {
+      .brand-image img { width:clamp(205px, 55vw, 250px); max-height:82px; }
+      .footer-brand-image img { width:230px; }
+    }
+
+    .nav-links { display:flex; align-items:center; gap:28px; color:#c6cbca; font-size:.88rem; }
+    .nav-links a:hover { color:var(--accent); }
+    .nav-cta { padding:10px 15px; border:1px solid var(--accent); color:var(--accent); border-radius:4px; font-size:.85rem; font-weight:700; }
+    .menu-btn { display:none; background:none; border:1px solid var(--line); color:white; padding:8px 11px; border-radius:4px; }
+    .hero { padding:104px 0 84px; position:relative; overflow:hidden; }
+    .hero:after { content:""; position:absolute; width:550px; height:550px; border:1px solid rgba(216,240,68,.12); border-radius:50%; right:-180px; top:-120px; box-shadow:0 0 0 65px rgba(216,240,68,.025),0 0 0 130px rgba(216,240,68,.02); pointer-events:none; }
+    .hero-grid { display:grid; grid-template-columns:1.2fr .8fr; align-items:center; gap:60px; position:relative; z-index:1; }
+    .hero h1 { font-size:clamp(3.1rem,7.5vw,6.4rem); max-width:780px; margin:18px 0 22px; }
+    .hero h1 span { color:var(--accent); }
+    .hero-copy { max-width:590px; font-size:1.08rem; margin-bottom:30px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; }
+    .hero-note { margin-top:38px; display:flex; align-items:center; gap:12px; color:#c5cbca; font-size:.84rem; }
+    .status-dot { width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 14px var(--accent); }
+    .hero-card { background:linear-gradient(145deg,#22272a,#171a1c); border:1px solid var(--line); padding:28px; border-radius:9px; box-shadow:0 28px 80px rgba(0,0,0,.25); }
+    .hero-card-top { display:flex; justify-content:space-between; color:var(--muted); font-size:.72rem; letter-spacing:.13em; text-transform:uppercase; }
+    .hero-card h3 { font-size:1.65rem; margin:36px 0 8px; }
+    .hero-card p { font-size:.9rem; }
+    .mini-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:28px; }
+    .mini { background:rgba(255,255,255,.04); padding:14px; border:1px solid var(--line); border-radius:5px; }
+    .mini strong { display:block; font:600 1.2rem "Space Grotesk"; color:var(--accent); }
+    .mini span { color:var(--muted); font-size:.76rem; }
+    .ticker { border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0; overflow:hidden; }
+    .ticker-inner { display:flex; justify-content:space-between; flex-wrap:wrap; gap:18px; color:#c5cbca; font:600 .78rem "Space Grotesk"; letter-spacing:.1em; text-transform:uppercase; }
+    .ticker b { color:var(--accent); margin-right:9px; }
+    .about-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:80px; }
+    .about-stamp { border:1px solid var(--line); border-radius:8px; min-height:320px; padding:28px; display:flex; flex-direction:column; justify-content:space-between; background:radial-gradient(circle at 75% 20%,rgba(216,240,68,.12),transparent 36%),var(--panel); }
+    .stamp-symbol { font:700 6rem "Space Grotesk"; color:var(--accent); line-height:1; }\n.about-favicon { display:block; width:min(100%, 270px); height:auto; object-fit:contain; image-rendering:auto; }
+    .about-stamp small { color:var(--muted); letter-spacing:.15em; }
+    .about-copy h2 { margin:15px 0 22px; }
+    .about-copy p + p { margin-top:15px; }
+    .about-points { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:30px; }
+    .point { border-left:2px solid var(--accent); padding:5px 0 5px 14px; color:#e5e8e4; font-weight:600; font-size:.9rem; }
+
+    .profile { background:#111315; }
+    .profile-grid { display:grid; grid-template-columns:.72fr 1.28fr; gap:54px; align-items:start; }
+    .profile-card { background:linear-gradient(145deg,#242a2b,#171a1c); border:1px solid var(--line); border-radius:8px; padding:30px; position:sticky; top:104px; }
+    .profile-monogram { width:76px; height:76px; display:grid; place-items:center; background:var(--accent); color:#151711; font:700 2rem "Space Grotesk"; border-radius:6px; margin-bottom:25px; }
+    .profile-card h3 { font-size:1.55rem; margin-bottom:7px; }
+    .profile-role { color:var(--accent); font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700; }
+    .profile-card p { font-size:.88rem; margin-top:16px; }
+    .profile-links { display:grid; gap:10px; margin-top:25px; }
+    .profile-links a { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border:1px solid var(--line); border-radius:4px; color:#e7eae6; font-size:.84rem; font-weight:600; transition:.2s; }
+    .profile-links a:hover { border-color:var(--accent); color:var(--accent); }
+    .profile-content h2 { margin:14px 0 20px; }
+    .profile-content > p { max-width:720px; }
+    .profile-highlights { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:28px 0 36px; }
+    .profile-highlight { padding:17px; border:1px solid var(--line); background:var(--panel); border-radius:5px; }
+    .profile-highlight strong { display:block; color:var(--accent); font:600 1.45rem "Space Grotesk"; }
+    .profile-highlight span { color:var(--muted); font-size:.75rem; }
+    .profile-subhead { font:600 1.05rem "Space Grotesk"; margin:30px 0 15px; }
+    .profile-skill-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .profile-skill { border-left:2px solid var(--accent); padding:10px 13px; background:var(--panel); color:#e3e7e2; font-size:.86rem; }
+    .profile-note { margin-top:22px; font-size:.75rem; color:#858e90; }
+    .services { background:#15181a; }
+    .service-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .service { background:var(--panel); border:1px solid var(--line); padding:26px; min-height:230px; border-radius:7px; transition:.2s; }
+    .service:hover { border-color:rgba(216,240,68,.55); transform:translateY(-4px); }
+    .service-no { color:var(--accent); font:600 .8rem "Space Grotesk"; letter-spacing:.1em; }
+    .service h3 { font-size:1.28rem; margin:28px 0 10px; }
+    .service p { font-size:.88rem; }
+    .service-tags { margin-top:16px; color:#d4d9d4; font-size:.75rem; line-height:1.8; }
+    .capability-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+    .capability { padding:18px; background:var(--panel); border:1px solid var(--line); border-radius:5px; }
+    .capability strong { display:block; font:600 .98rem "Space Grotesk"; margin-bottom:5px; }
+    .capability span { color:var(--muted); font-size:.78rem; }
+    .work { background:#15181a; }
+    .work-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+
+    .skills-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .skill-card { min-width:0; padding:25px; background:var(--panel); border:1px solid var(--line); border-radius:7px; }
+    .skill-card-wide { grid-column:1 / -1; }
+    .skill-card h3 { margin:12px 0 18px; font-size:1.15rem; line-height:1.35; }
+    .skill-card ul { list-style:none; padding:0; margin:0; display:grid; gap:9px; }
+    .skill-card li { position:relative; padding-left:19px; color:var(--muted); font-size:.9rem; }
+    .skill-card li:before { content:">"; position:absolute; left:0; color:var(--accent); font-weight:700; }
+    .skill-tags { display:flex; flex-wrap:wrap; gap:9px; }
+    .skill-tags span { padding:8px 11px; border:1px solid var(--line); border-radius:4px; color:var(--text); background:rgba(255,255,255,.025); font-size:.84rem; }
+    .skill-note { margin:-6px 0 16px; color:var(--muted); font-size:.9rem; }
+    .skill-list-two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .skills-reference { margin-top:22px; text-align:right; font-size:.86rem; }
+    .skills-reference a { color:var(--accent); }
+    .skills-reference a:hover { text-decoration:underline; }
+    .project { background:var(--panel); border:1px solid var(--line); border-radius:7px; overflow:hidden; }
+    .project-visual { min-height:190px; padding:22px; display:flex; flex-direction:column; justify-content:space-between; background:linear-gradient(135deg,#303a32,#171d1a); }
+    .project:nth-child(2) .project-visual { background:linear-gradient(135deg,#2d3542,#171a20); }
+    .project:nth-child(3) .project-visual { background:linear-gradient(135deg,#3c3a2a,#1d1d18); }
+    .project-label { color:var(--accent); font-size:.72rem; letter-spacing:.15em; text-transform:uppercase; font-weight:700; }
+    .project-visual strong { font:700 clamp(1.8rem,3vw,2.8rem) "Space Grotesk"; letter-spacing:-.05em; }
+    .project-body { padding:22px; }
+    .project-body h3 { font-size:1.25rem; margin-bottom:9px; }
+    .project-body p { font-size:.86rem; }
+    .project-meta { display:flex; flex-wrap:wrap; gap:7px; margin-top:16px; }
+    .pill { border:1px solid var(--line); border-radius:30px; padding:5px 9px; color:#c9ceca; font-size:.7rem; }
+    .process-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; counter-reset:step; }
+    .process { border-top:1px solid var(--line); padding-top:18px; }
+    .process:before { counter-increment:step; content:"0" counter(step); color:var(--accent); font:600 .8rem "Space Grotesk"; }
+    .process h3 { font-size:1.15rem; margin:20px 0 9px; }
+    .process p { font-size:.85rem; }
+    .why-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .why { padding:25px; border:1px solid var(--line); background:var(--panel); border-radius:6px; }
+    .why h3 { font-size:1.12rem; margin-bottom:8px; }
+    .why p { font-size:.86rem; }
+    .cta { background:var(--accent); color:#171a13; padding:72px 0; }
+    .cta-grid { display:flex; align-items:center; justify-content:space-between; gap:40px; }
+    .cta .eyebrow { color:#333b13; }
+    .cta h2 { max-width:700px; margin:12px 0; }
+    .cta p { color:#3c431f; max-width:620px; }
+    .cta .btn { background:#171a13; color:var(--accent); }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; }
+    .contact-info h2 { margin:14px 0 18px; }
+    .contact-list { margin-top:30px; display:grid; gap:16px; }
+    .contact-item { border-bottom:1px solid var(--line); padding-bottom:14px; }
+    .contact-item small { display:block; color:var(--muted); text-transform:uppercase; letter-spacing:.12em; font-size:.68rem; margin-bottom:4px; }
+    .contact-item strong { font-weight:600; }
+    .contact-form { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:28px; }
+    .field { margin-bottom:16px; }
+    .field label { display:block; font-size:.8rem; color:#d8ddda; margin-bottom:7px; }
+    .field input,.field textarea,.field select { width:100%; background:#111416; border:1px solid var(--line); border-radius:4px; padding:13px; color:white; font:inherit; outline:none; }
+    .field input:focus,.field textarea:focus,.field select:focus { border-color:var(--accent); }
+    .field textarea { min-height:120px; resize:vertical; }
+    .form-note { font-size:.72rem; margin-top:12px; }
+    footer { border-top:1px solid var(--line); padding:28px 0; }
+    .footer-inner { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+    .footer-inner p { font-size:.78rem; }
+    .footer-links { display:flex; gap:18px; color:var(--muted); font-size:.8rem; }
+    .footer-links a:hover { color:var(--accent); }
+    .disclaimer { margin-top:18px; color:#778084; font-size:.7rem; }
+    @media(max-width:900px) {
+      .hero-grid,.about-grid,.contact-grid,.profile-grid { grid-template-columns:1fr; gap:38px; }
+      .hero-card { max-width:600px; }
+      .profile-card { position:static; }
+      .service-grid,.work-grid { grid-template-columns:repeat(2,1fr); }
+      .skills-grid { grid-template-columns:1fr; }
+      .skill-card-wide { grid-column:auto; }
+      .skill-list-two { grid-template-columns:1fr; }
+      .capability-grid { grid-template-columns:repeat(2,1fr); }
+      .process-grid { grid-template-columns:repeat(2,1fr); row-gap:30px; }
+      .section-head { display:block; }
+      .section-head p { margin-top:16px; }
+    }
+    @media(max-width:650px) {
+      .wrap { width:min(100% - 32px,var(--max)); }
+      .section { padding:76px 0; }
+      .nav { min-height:88px; }
+      .menu-btn { display:block; }
+      .nav-links { display:none; position:absolute; top:88px; left:0; right:0; background:#171a1c; border-bottom:1px solid var(--line); padding:18px 24px 24px; flex-direction:column; align-items:stretch; gap:17px; }
+      .nav-links.open { display:flex; }
+      .nav-cta { text-align:center; }
+      .hero { padding:76px 0 62px; }
+      .hero h1 { font-size:clamp(3rem,15vw,4.7rem); }
+      .hero-card { padding:22px; }
+      .ticker-inner { justify-content:flex-start; gap:15px 25px; }
+      .service-grid,.work-grid,.why-grid,.about-points,.profile-skill-grid { grid-template-columns:1fr; }
+      .skills-grid { grid-template-columns:1fr; }
+      .skill-card-wide { grid-column:auto; }
+      .skill-list-two { grid-template-columns:1fr; }
+      .profile-highlights { grid-template-columns:1fr 1fr 1fr; }
+      .capability-grid { grid-template-columns:1fr 1fr; }
+      .process-grid { grid-template-columns:1fr 1fr; }
+      .cta-grid { display:block; }
+      .cta .btn { margin-top:24px; }
+      .contact-form { padding:20px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand brand-image" href="#home" aria-label="ARRAY WORKSPACE home">
+      <img src="assets/arrayworkspace-horizontal.webp" alt="ARRAY WORKSPACE — Independent Technology Partner">
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a><a href="#profile">My Profile</a><a href="#services">Services</a><a href="#work">Skills & Expertise</a><a href="#approach">Approach</a><a href="#contact" class="nav-cta">Let’s Talk ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Independent IT Solutions Provider</div>
+        <h1>Technology that <span>works</span> for your business.</h1>
+        <p class="hero-copy">Practical, dependable technology support for businesses that need their systems to work better. From day-to-day IT operations to infrastructure, cloud services and website delivery — one partner, connected solutions.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Discuss a Project <span>↗</span></a>
+          <a class="btn btn-ghost" href="#services">Explore Services</a>
+        </div>
+        <div class="hero-note"><span class="status-dot"></span> Independent technology partner · Indonesia</div>
+      </div>
+      <aside class="hero-card">
+        <div class="hero-card-top"><span>What we bring together</span><span>AW / 01</span></div>
+        <h3>Reliable IT.<br><span class="accent">Clear solutions.</span></h3>
+        <p>Technology services designed around your business needs, team and operational priorities.</p>
+        <div class="mini-grid">
+          <div class="mini"><strong>01</strong><span>IT Operations</span></div>
+          <div class="mini"><strong>02</strong><span>Infrastructure</span></div>
+          <div class="mini"><strong>03</strong><span>Cloud & Workspace</span></div>
+          <div class="mini"><strong>04</strong><span>Web & Digital</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="ticker"><div class="wrap ticker-inner">
+    <span><b>✳</b> IT SUPPORT</span><span><b>✳</b> INFRASTRUCTURE</span><span><b>✳</b> CLOUD</span><span><b>✳</b> WEB SOLUTIONS</span><span><b>✳</b> CONSULTANCY</span>
+  </div></div>
+
+  <section class="section" id="about">
+    <div class="wrap about-grid">
+      <div class="about-stamp">
+        <img class="about-favicon" src="assets/favicon.png" alt="ARRAY WORKSPACE terminal favicon">
+        <div><small>INDEPENDENT TECHNOLOGY PARTNER</small><h3 style="font-size:1.45rem;margin-top:8px">Built around people.<br>Powered by technology.</h3></div>
+      </div>
+      <div class="about-copy">
+        <div class="eyebrow">About Array Workspace</div>
+        <h2>Technology should make work <span class="accent">simpler.</span></h2>
+        <p>ARRAY WORKSPACE is an independent technology services brand led by <strong style="color:#f4f5f2">Robby Agus Salim</strong>, an IT professional with more than 13 years of experience supporting business technology and IT operations.</p>
+        <p>My work brings together hands-on technical support, infrastructure administration, cloud productivity platforms, website implementation and vendor coordination. I focus on understanding the actual business need, then delivering solutions that are practical, maintainable and fit for purpose.</p>
+        <p>Whether you need ongoing IT support, help with a specific project or a technology partner to coordinate several moving parts, ARRAY WORKSPACE can help you move forward with confidence.</p>
+        <div class="about-points">
+          <div class="point">Practical, hands-on experience</div><div class="point">Business-focused solutions</div>
+          <div class="point">Clear communication</div><div class="point">Flexible project engagement</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section profile" id="profile">
+    <div class="wrap profile-grid">
+      <aside class="profile-card">
+        <div class="profile-monogram">RAS</div>
+        <div class="eyebrow">Professional Profile</div>
+        <h3>Robby A. Salim</h3>
+        <div class="profile-role">IT Infrastructure & Solutions</div>
+        <p>IT professional focused on dependable technology operations, infrastructure support and practical digital solutions.</p>
+        <div class="profile-links">
+          <a href="https://sites.google.com/view/rasalim/cv" target="_blank" rel="noopener noreferrer">View Full CV <span>↗</span></a>
+          <a href="https://sites.google.com/view/rasalim/verify" target="_blank" rel="noopener noreferrer">E-sign Verification <span>↗</span></a>
+          <a href="https://sites.google.com/view/rasalim/home" target="_blank" rel="noopener noreferrer">Original Google Profile <span>↗</span></a>
+        </div>
+      </aside>
+      <div class="profile-content">
+        <div class="eyebrow">The Professional Behind Array Workspace</div>
+        <h2>Hands-on experience. <span class="accent">A broader view of IT.</span></h2>
+        <p>I'm Robby A. Salim, an IT professional with more than 13 years of experience across IT support, infrastructure operations, hardware and software maintenance, workplace technology and digital project implementation. My background combines hands-on technical work with coordination, documentation and business support.</p>
+        <p>Across different working environments, I've supported users and operational teams, maintained technology systems, coordinated IT services and procurement, and contributed to projects involving digital learning, document management and information security practices.</p>
+
+        <div class="profile-highlights">
+          <div class="profile-highlight"><strong>13+</strong><span>Years in IT experience</span></div>
+          <div class="profile-highlight"><strong>IT Ops</strong><span>Support & infrastructure</span></div>
+          <div class="profile-highlight"><strong>End-to-end</strong><span>Support to implementation</span></div>
+        </div>
+
+        <div class="profile-subhead">Experience across</div>
+        <div class="profile-skill-grid">
+          <div class="profile-skill">IT coordination & infrastructure operations</div>
+          <div class="profile-skill">IT helpdesk & end-user support</div>
+          <div class="profile-skill">Hardware, software & network maintenance</div>
+          <div class="profile-skill">Cloud workspace & email administration</div>
+          <div class="profile-skill">IT asset, inventory & document control</div>
+          <div class="profile-skill">Website, design & digital implementation</div>
+          <div class="profile-skill">Vendor coordination & IT procurement</div>
+          <div class="profile-skill">ISO-aligned practices & security awareness</div>
+        </div>
+
+        <div class="profile-subhead">Professional background</div>
+        <p>My experience includes roles in IT coordination and supervision, IT helpdesk support, facility and technical support, and design and creative work. I have also supported training environments and technical systems used in industrial and Oil & Gas learning contexts.</p>
+        <p class="profile-note">This is a concise introduction. For detailed employment history, role descriptions and supporting information, please refer to the full CV and verification page linked here. Some details on the original profile may reflect an earlier CV version.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section services" id="services">
+    <div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">What I Do</div><h2>End-to-end support for your <span class="accent">technology needs.</span></h2></div><p>From keeping everyday operations running to delivering a defined project, services can be arranged as one-time engagements or ongoing support.</p></div>
+      <div class="service-grid">
+        <article class="service"><div class="service-no">01 / SUPPORT</div><h3>IT Support & Operations</h3><p>Keep your people productive with responsive user and workplace technology support.</p><div class="service-tags">Helpdesk · Desktop support · Troubleshooting · Device setup · IT asset inventory · Preventive maintenance</div></article>
+        <article class="service"><div class="service-no">02 / SYSTEMS</div><h3>IT Infrastructure</h3><p>Plan, maintain and improve the core technology environment your business relies on.</p><div class="service-tags">Network administration · Wi-Fi · VPN · Servers · Backup · Infrastructure maintenance</div></article>
+        <article class="service"><div class="service-no">03 / CLOUD</div><h3>Cloud & Workspace</h3><p>Administer business productivity platforms, user access and collaboration environments.</p><div class="service-tags">Google Workspace · Microsoft 365 · Email administration · Drive governance · User lifecycle</div></article>
+        <article class="service"><div class="service-no">04 / DIGITAL</div><h3>Website Development</h3><p>Build and update business websites with a focus on clarity, usability and maintainability.</p><div class="service-tags">HTML/CSS · WordPress · Elementor · Landing pages · Website updates · Basic on-page SEO</div></article>
+        <article class="service"><div class="service-no">05 / HOSTING</div><h3>Hosting & Migration</h3><p>Help manage the hosting lifecycle, from domain configuration to backup and migration.</p><div class="service-tags">Domain & DNS · Hosting setup · cPanel · Hostinger · Kinsta · SSL · Staging · Backup</div></article>
+        <article class="service"><div class="service-no">06 / ADVISORY</div><h3>IT Consultancy & Procurement</h3><p>Make informed technology decisions with practical planning and coordination.</p><div class="service-tags">IT requirements · Hardware/software procurement · Vendor coordination · Licensing · Documentation</div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">Technology Coverage</div><h2>Tools and platforms I <span class="accent">work with.</span></h2></div><p>Examples of platforms and technologies across my service areas. The exact solution depends on your existing environment and requirements.</p></div>
+      <div class="capability-grid">
+        <div class="capability"><strong>Microsoft 365</strong><span>Admin, Teams, user and license management</span></div>
+        <div class="capability"><strong>Google Workspace</strong><span>Admin Console, Gmail, Drive and policies</span></div>
+        <div class="capability"><strong>Windows & macOS</strong><span>Endpoint setup, support and troubleshooting</span></div>
+        <div class="capability"><strong>Networking</strong><span>LAN, Wi-Fi, VPN and connectivity</span></div>
+        <div class="capability"><strong>Web Platforms</strong><span>HTML, CSS, WordPress and Elementor</span></div>
+        <div class="capability"><strong>Hosting & Domains</strong><span>Hostinger, Kinsta, cPanel, DNS and SSL</span></div>
+        <div class="capability"><strong>IT Asset Management</strong><span>Inventory, lifecycle and maintenance</span></div>
+        <div class="capability"><strong>IT Procurement</strong><span>Requirements, sourcing and coordination</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section work" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Skills & Expertise</div>
+          <h2>Technical skills. <span class="accent">Practical experience.</span></h2>
+        </div>
+        <p>A summary of technical competencies, qualifications, platforms and specialist simulation systems from my professional profile.</p>
+      </div>
+
+      <div class="skills-grid">
+        <article class="skill-card">
+          <div class="eyebrow">01 / CORE COMPETENCIES</div>
+          <h3>Core Skills & Competencies</h3>
+          <ul>
+            <li>IT Support, technical proficiency (Operating systems, hardware, software, networks)</li>
+            <li>Information Technology Maintenance & Inspection</li>
+            <li>Visual Basic / Studio Programming</li>
+            <li>Technical Technology & Saint</li>
+            <li>Penetration Tester</li>
+            <li>HTML / Similar Programming Language</li>
+            <li>Security Analyst</li>
+            <li>Internal Auditor (ISO 9001:2015)</li>
+            <li>Document Controller</li>
+          </ul>
+        </article>
+
+        <article class="skill-card">
+          <div class="eyebrow">02 / QUALIFICATIONS</div>
+          <h3>Qualifications</h3>
+          <ul>
+            <li>IT Support for User Experience</li>
+            <li>Hardware & Software Maintenance</li>
+            <li>Design & Creative</li>
+            <li>First Aider & Floor Warden</li>
+            <li>Document Controller</li>
+          </ul>
+        </article>
+
+        <article class="skill-card">
+          <div class="eyebrow">03 / ARCHITECTURE & CONCEPTS</div>
+          <h3>Architecture & Concepts</h3>
+          <div class="skill-tags">
+            <span>Trimble / SketchUp</span><span>SaaS</span><span>Content Management System (CMS)</span><span>TCP/IP Config</span><span>Webservices</span>
+          </div>
+        </article>
+
+        <article class="skill-card">
+          <div class="eyebrow">04 / LANGUAGES & TOOLS</div>
+          <h3>Languages, Operating System & Dev. Tools</h3>
+          <div class="skill-tags">
+            <span>Windows</span><span>RSLogic®</span><span>Microsoft Visual Basic & Studio</span><span>Crystal Report</span><span>Phyton</span><span>HTML & CSS</span>
+          </div>
+        </article>
+
+        <article class="skill-card">
+          <div class="eyebrow">05 / PLATFORMS</div>
+          <h3>Platform & Administrative</h3>
+          <div class="skill-tags">
+            <span>Microsoft Offices (Word, Excel, PowerPoint, Access)</span><span>AWS</span><span>Atlassian</span><span>Adobe®</span><span>SmartDraw</span><span>SketchUp</span><span>Remote Apps</span><span>Vegas Studio</span><span>Camtasia</span><span>Business Dev. tools</span>
+          </div>
+        </article>
+
+        <article class="skill-card skill-card-wide">
+          <div class="eyebrow">06 / INDUSTRIAL SIMULATION</div>
+          <h3>Control & Emulated, Dynamic Simulations Software for Industrial Mining & Oil & Gas</h3>
+          <p class="skill-note">Installation, Maintenance, Troubleshooting & Scenarios.</p>
+          <ul class="skill-list-two">
+            <li>TSC Simulation for Sector Oil & Gas (Major Emergency Management/CRO)</li>
+            <li>Simulator for Control Room Operator Training</li>
+            <li>MicroLogix™ user controller for Trafic Lights</li>
+            <li>SimCirrus Simtronics Operator and Technician Simulator</li>
+            <li>SimCirrus Simtronics Virtual Field Operator</li>
+            <li>MME Onshore ERT Simulation System (CRO) with Scenarios</li>
+          </ul>
+        </article>
+      </div>
+      <div class="skills-reference"><a href="https://sites.google.com/view/rasalim/cv/skills?authuser=0" target="_blank" rel="noopener noreferrer">View original skills profile ↗</a></div>
+    </div>
+  </section>
+
+  <section class="section" id="approach">
+    <div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">How I Work</div><h2>A clear process from first conversation to <span class="accent">delivery.</span></h2></div><p>Good technology work starts with understanding the problem — not jumping straight to a product or tool.</p></div>
+      <div class="process-grid">
+        <div class="process"><h3>Understand</h3><p>Discuss your goals, current environment, challenges and priorities.</p></div>
+        <div class="process"><h3>Plan</h3><p>Define the scope, recommended approach, timeline and deliverables.</p></div>
+        <div class="process"><h3>Deliver</h3><p>Implement, configure, test and communicate progress clearly.</p></div>
+        <div class="process"><h3>Support</h3><p>Handover documentation and arrange follow-up or ongoing support when needed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#15181a">
+    <div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">Why Work With Me</div><h2>A technology partner who sees the <span class="accent">bigger picture.</span></h2></div></div>
+      <div class="why-grid">
+        <div class="why"><h3>Broad operational perspective</h3><p>Experience across user support, infrastructure, cloud platforms, hosting, websites and procurement helps connect the technical details to business operations.</p></div>
+        <div class="why"><h3>Practical recommendations</h3><p>Solutions are selected around your requirements, existing systems, budget and ability to maintain them.</p></div>
+        <div class="why"><h3>Flexible engagement</h3><p>Support can be scoped for a single task, a defined project, scheduled visits or an ongoing service arrangement.</p></div>
+        <div class="why"><h3>Documentation and handover</h3><p>Clear communication, configuration notes and handover information help your team understand what has been delivered.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap cta-grid">
+      <div><div class="eyebrow">Let’s Work Together</div><h2>Have a technology challenge to solve?</h2><p>Tell me what your business needs. We can start with a conversation and define the right next step.</p></div>
+      <a class="btn" href="#contact">Start a Conversation ↗</a>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-info">
+        <div class="eyebrow">Contact</div><h2>Let’s make technology work <span class="accent">better.</span></h2>
+        <p>For IT support, infrastructure projects, website work or a technology consultation, get in touch and share a little about what you’re looking to achieve.</p>
+        <div class="contact-list">
+          <div class="contact-item"><small>Contact person</small><strong>Robby Agus Salim</strong></div>
+          <div class="contact-item"><small>Professional focus</small><strong>IT Infrastructure & Solutions</strong></div>
+          <div class="contact-item"><small>Brand</small><strong>ARRAY WORKSPACE</strong></div>
+          <div class="contact-item"><small>Email</small><strong>[Add your business email]</strong></div>
+          <div class="contact-item"><small>Location</small><strong>Indonesia · Remote and on-site by arrangement</strong></div>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <div class="eyebrow" style="margin-bottom:22px">Project Inquiry</div>
+        <div class="field"><label for="name">Your name / company</label><input id="name" name="name" placeholder="How should I address you?" required></div>
+        <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@company.com" required></div>
+        <div class="field"><label for="service">What do you need help with?</label><select id="service" name="service"><option>IT Support & Operations</option><option>IT Infrastructure & Networking</option><option>Microsoft 365 / Google Workspace</option><option>Website Development</option><option>Hosting & Migration</option><option>IT Consultancy / Procurement</option><option>Other / Not sure yet</option></select></div>
+        <div class="field"><label for="message">Tell me about your project</label><textarea id="message" name="message" placeholder="A short description of your needs, current setup or challenge..." required></textarea></div>
+        <button class="btn btn-primary" type="submit" style="width:100%;cursor:pointer">Prepare Email Inquiry ↗</button>
+        <p class="form-note">This prototype opens your email application with the inquiry prepared. Add your real business email address in the website code before launch.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <a class="brand brand-image footer-brand-image" href="#home" aria-label="ARRAY WORKSPACE home">
+        <img src="assets/arrayworkspace-horizontal.webp" alt="ARRAY WORKSPACE — Independent Technology Partner">
+      </a>
+      <div class="footer-links"><a href="#about">About</a><a href="#profile">My Profile</a><a href="#services">Services</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
+      <p>© <span id="year"></span> ARRAY WORKSPACE. All rights reserved.</p>
+    </div>
+    <p class="disclaimer">ARRAY WORKSPACE is presented as an independent professional services brand. Service scope, availability and engagement terms are agreed individually for each project.</p>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('contactForm').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const recipient = 'YOUR-EMAIL@example.com'; // Replace with your real business email before launch.
+    const subject = encodeURIComponent('Project Inquiry - ARRAY WORKSPACE');
+    const body = encodeURIComponent(
+      `Name / Company: ${data.get('name')}\nEmail: ${data.get('email')}\nService: ${data.get('service')}\n\nProject details:\n${data.get('message')}`
+    );
+    window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+  });
+</script>
+</body>
+</html>
